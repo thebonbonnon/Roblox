@@ -5,6 +5,7 @@ local Lighting = game:GetService("Lighting")
 local Config = require(ReplicatedStorage.Shared.Config)
 local MapData = require(ReplicatedStorage.Shared.MapData)
 local ModelFactory = require(script.Parent.ModelFactory)
+local ModelBuilder = require(ReplicatedStorage.Shared.ModelBuilder)
 
 local MapBuilder = {}
 
@@ -71,6 +72,32 @@ local function lamp(parent, pos)
 end
 
 local function rocks(parent, pos, rng)
+	-- Use the smooth rock mesh when it has been imported (Mesh_Rock).
+	local template = ModelBuilder.findMesh("Rock")
+	if template then
+		local rock = template:Clone()
+		if rock:IsA("BasePart") then
+			local m = Instance.new("Model")
+			rock.Parent = m
+			rock = m
+		end
+		for _, d in ipairs(rock:GetDescendants()) do
+			if d:IsA("LuaSourceContainer") then
+				d:Destroy()
+			elseif d:IsA("BasePart") then
+				d.Anchored = true
+			end
+		end
+		-- Size by target width (imports can come in at any scale).
+		local _, native = rock:GetBoundingBox()
+		rock:ScaleTo(rock:GetScale() * rng:NextNumber(2.5, 6.5) / math.max(native.X, native.Z, 0.01))
+		local cf, size = rock:GetBoundingBox()
+		local bottom = CFrame.new(cf.Position - Vector3.new(0, size.Y / 2, 0))
+		local target = CFrame.new(pos.X, Config.GroundY - 0.3, pos.Z) * CFrame.Angles(0, rng:NextNumber(0, math.pi * 2), 0)
+		rock:PivotTo(target * bottom:ToObjectSpace(rock:GetPivot()))
+		rock.Parent = parent
+		return
+	end
 	for _ = 1, rng:NextInteger(1, 3) do
 		local d = rng:NextNumber(1.8, 4.5)
 		make("Part", {

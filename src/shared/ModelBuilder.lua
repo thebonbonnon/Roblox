@@ -8,10 +8,15 @@
 	              (parts without it follow the nearest limb)
 	  BodySkin  = true                                 part of a bot hero's visible body; skipped
 	              when the hero's gear is put on a player (who keeps their own avatar)
+	Smooth meshes: a model named "Mesh_<name>" (e.g. "Mesh_TowerStone", "Mesh_Sword") in
+	ReplicatedStorage.Models (or ServerStorage.Models) replaces the group of parts that the spec's
+	"meshes" maps to it. Import the .glb files from art/meshes with Studio's 3D Importer.
 	Model attributes:
 	  MobaModel = spec name, e.g. "Hero_Knight". Marks a model made with the kit; its pivot
 	              (WorldPivot) is the ground point under the model's center.
 ]]
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
 local Config = require(script.Parent.Config)
 local Specs = require(script.Parent.ModelSpecs)
 
@@ -97,6 +102,134 @@ function ModelBuilder.makePart(p, team, cframe, scale)
 	return part
 end
 
+---------------------------------------------------------------------------
+-- Smooth mesh replacements
+---------------------------------------------------------------------------
+-- Finds an imported mesh model ("Mesh_<name>"), or nil.
+function ModelBuilder.findMesh(meshName)
+	local name = "Mesh_" .. meshName
+	local containers = { ReplicatedStorage }
+	local ok, serverStorage = pcall(function()
+		return game:GetService("ServerStorage")
+	end)
+	if ok and serverStorage then
+		table.insert(containers, serverStorage)
+	end
+	for _, container in ipairs(containers) do
+		local folder = container:FindFirstChild("Models")
+		local found = folder and folder:FindFirstChild(name)
+		if found and (found:IsA("Model") or found:IsA("BasePart")) then
+			return found
+		end
+	end
+	return nil
+end
+
+-- Axis-aligned bounds of parts, measured in `frame`'s local space.
+local function bounds(parts, frame)
+	local lo = Vector3.new(math.huge, math.huge, math.huge)
+	local hi = -lo
+	for _, part in ipairs(parts) do
+		local cf = frame:ToObjectSpace(part.CFrame)
+		local h = part.Size / 2
+		for _, sx in ipairs({ -1, 1 }) do
+			for _, sy in ipairs({ -1, 1 }) do
+				for _, sz in ipairs({ -1, 1 }) do
+					local p = cf * Vector3.new(sx * h.X, sy * h.Y, sz * h.Z)
+					lo, hi = lo:Min(p), hi:Max(p)
+				end
+			end
+		end
+	end
+	return lo, hi
+end
+
+-- Swaps each mesh group's parts for its imported smooth mesh, fitted to the same spot and size.
+-- Root and collision parts of a group stay (invisible) so gameplay and collisions don't change.
+function ModelBuilder.applyMeshes(model, parts, spec, cframe)
+	if not spec.meshes then
+		return parts
+	end
+	for group, meshName in pairs(spec.meshes) do
+		local template = ModelBuilder.findMesh(meshName)
+		local inGroup = {}
+		for _, p in ipairs(spec.parts) do
+			if p.group == group then
+				inGroup[p.name] = p
+			end
+		end
+		local members = {}
+		for _, part in ipairs(parts) do
+			if inGroup[part.Name] then
+				table.insert(members, part)
+			end
+		end
+		if template and #members > 0 then
+			local lo, hi = bounds(members, cframe)
+			local size, center = hi - lo, (lo + hi) / 2
+
+			local copy = template:Clone()
+			local meshParts = {}
+			if copy:IsA("BasePart") then
+				meshParts = { copy }
+			else
+				for _, d in ipairs(copy:GetDescendants()) do
+					if d:IsA("BasePart") then
+						table.insert(meshParts, d)
+					elseif d:IsA("LuaSourceContainer") then
+						d:Destroy()
+					end
+				end
+			end
+			if #meshParts > 0 then
+				-- Uniform scale so the mesh matches the group along its longest side.
+				local mlo, mhi = bounds(meshParts, CFrame.new())
+				local msize, mcenter = mhi - mlo, (mlo + mhi) / 2
+				local axis = (size.X >= size.Y and size.X >= size.Z) and "X" or (size.Y >= size.Z and "Y" or "Z")
+				local factor = msize[axis] > 1e-4 and size[axis] / msize[axis] or 1
+				local attach = members[1]:GetAttribute("Attach")
+				-- If an import comes in facing backwards, tick a FlipZ attribute on the Mesh_ model.
+				local flip = template:GetAttribute("FlipZ") and CFrame.Angles(0, math.pi, 0) or CFrame.new()
+				for i, mp in ipairs(meshParts) do
+					local rel = flip * ((mp.Position - mcenter) * factor)
+					local rot = flip * (mp.CFrame - mp.Position)
+					mp.Size *= factor
+					mp.CFrame = cframe * CFrame.new(center + rel) * rot
+					mp.Anchored = true
+					mp.CanCollide = false
+					mp.CanTouch = false
+					if string.sub(mp.Name, 1, 4) == "Team" then
+						mp:SetAttribute("TeamColor", "team")
+					end
+					if string.sub(mp.Name, 1, 4) == "Neon" then
+						mp.Material = Enum.Material.Neon
+					end
+					if attach then
+						mp:SetAttribute("Attach", attach)
+					end
+					mp.Name = ("Mesh%s%d"):format(group, i)
+					mp.Parent = model
+					table.insert(parts, mp)
+				end
+				-- Retire the old pieces.
+				for _, part in ipairs(members) do
+					local p = inGroup[part.Name]
+					if part.Name == spec.root or p.collide then
+						part.Transparency = 1
+					else
+						table.remove(parts, table.find(parts, part))
+						part:Destroy()
+					end
+				end
+			end
+			if copy.Parent == nil then
+				copy:Destroy()
+			end
+		end
+	end
+	return parts
+end
+
 -- Builds a spec as plain anchored parts (no joints). Returns model, parts, root, fire.
 -- `cframe` is the ground point the model stands on.
 function ModelBuilder.buildParts(name, team, cframe, scale)
@@ -118,6 +251,7 @@ function ModelBuilder.buildParts(name, team, cframe, scale)
 			fire = part
 		end
 	end
+	ModelBuilder.applyMeshes(model, parts, spec, cframe)
 	model.PrimaryPart = root
 	model.WorldPivot = cframe
 	model:SetAttribute("MobaModel", name)

@@ -534,6 +534,31 @@ SPECS = {
     "Tree": tree(),
 }
 
+# Smooth meshes from tools/gen_meshes.py that can replace groups of parts. When a model named
+# "Mesh_<mesh>" is in ReplicatedStorage.Models (or ServerStorage.Models), the game removes the
+# group's parts and fits the mesh in their place (ModelBuilder.applyMeshes); otherwise the parts
+# are used as-is.
+MESH_GROUPS = {
+    "Tower": [("Stone", "TowerStone", lambda n: n in ("Base", "Step", "Shaft", "BandLow", "BandHigh", "Corbel", "Platform") or n.startswith("Merlon"))],
+    "Nexus": [("Marble", "NexusMarble", lambda n: n in ("Base", "Step", "Dais", "Pedestal", "PedestalTop") or (n.startswith("Pillar") and not n.startswith("PillarGem")))],
+    "Tree": [("Tree", "Tree", lambda n: True)],
+    "Hero_Knight": [("Sword", "Sword", lambda n: n.startswith("Sword"))],
+    "Hero_Mage": [("Staff", "Staff", lambda n: n in ("Staff", "StaffRing", "StaffClawL", "StaffClawR"))],
+    "Hero_Ranger": [("Bow", "Bow", lambda n: n.startswith("Bow"))],
+    "Hero_Guardian": [("Hammer", "Hammer", lambda n: n.startswith("Hammer"))],
+    "Hero_Assassin": [("Dagger" + s, "Dagger", (lambda side: lambda n: n in ("Grip" + side, "Guard" + side, "Dagger" + side, "DaggerTip" + side))(s)) for s in ("L", "R")],
+    "Hero_Gunslinger": [("Rifle", "Rifle", lambda n: n.startswith("Gun"))],
+}
+for model_name, groups in MESH_GROUPS.items():
+    spec = SPECS[model_name]
+    spec["meshes"] = {}
+    for group, mesh, match in groups:
+        hits = [p for p in spec["parts"] if match(p["name"]) and p["name"] not in R6_BODY and not p.get("skin")]
+        assert hits, (model_name, group)
+        for p in hits:
+            p["group"] = group
+        spec["meshes"][group] = mesh
+
 if __name__ == "__main__":
     with open(OUT, "w") as f:
         json.dump(SPECS, f, separators=(",", ":"))

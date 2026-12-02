@@ -1038,6 +1038,7 @@ return {
 			material = "SmoothPlastic",
 			rot = {90, 0, 0},
 			attach = "Right Arm",
+			group = "Sword",
 		}, {
 			name = "SwordPommel",
 			shape = "ball",
@@ -1046,6 +1047,7 @@ return {
 			color = {232, 188, 74},
 			material = "Metal",
 			attach = "Right Arm",
+			group = "Sword",
 		}, {
 			name = "SwordGuard",
 			shape = "box",
@@ -1054,6 +1056,7 @@ return {
 			color = {232, 188, 74},
 			material = "Metal",
 			attach = "Right Arm",
+			group = "Sword",
 		}, {
 			name = "SwordGuardL",
 			shape = "ball",
@@ -1062,6 +1065,7 @@ return {
 			color = {232, 188, 74},
 			material = "Metal",
 			attach = "Right Arm",
+			group = "Sword",
 		}, {
 			name = "SwordGuardR",
 			shape = "ball",
@@ -1070,6 +1074,7 @@ return {
 			color = {232, 188, 74},
 			material = "Metal",
 			attach = "Right Arm",
+			group = "Sword",
 		}, {
 			name = "SwordBlade",
 			shape = "box",
@@ -1078,6 +1083,7 @@ return {
 			color = {222, 228, 238},
 			material = "Metal",
 			attach = "Right Arm",
+			group = "Sword",
 		}, {
 			name = "SwordTip",
 			shape = "wedge",
@@ -1087,6 +1093,7 @@ return {
 			material = "Metal",
 			rot = {0, 0, 90},
 			attach = "Right Arm",
+			group = "Sword",
 		}, {
 			name = "Shield",
 			shape = "box",
@@ -1149,6 +1156,9 @@ return {
 			attach = "Left Arm",
 		}},
 		rig = "R6",
+		meshes = {
+			Sword = "Sword",
+		},
 	},
 	Hero_Mage = {
 		root = "HumanoidRootPart",
@@ -1641,6 +1651,7 @@ return {
 			color = {120, 82, 48},
 			material = "Wood",
 			attach = "Right Arm",
+			group = "Staff",
 		}, {
 			name = "StaffRing",
 			shape = "cyl",
@@ -1650,6 +1661,7 @@ return {
 			material = "Metal",
 			rot = {90, 0, 0},
 			attach = "Right Arm",
+			group = "Staff",
 		}, {
 			name = "StaffClawL",
 			shape = "box",
@@ -1659,6 +1671,7 @@ return {
 			material = "Metal",
 			rot = {0, 0, 25},
 			attach = "Right Arm",
+			group = "Staff",
 		}, {
 			name = "StaffClawR",
 			shape = "box",
@@ -1668,6 +1681,7 @@ return {
 			material = "Metal",
 			rot = {0, 0, -25},
 			attach = "Right Arm",
+			group = "Staff",
 		}, {
 			name = "StaffOrb",
 			shape = "ball",
@@ -1687,6 +1701,9 @@ return {
 			attach = "Left Arm",
 		}},
 		rig = "R6",
+		meshes = {
+			Staff = "Staff",
+		},
 	},
 	Hero_Ranger = {
 		root = "HumanoidRootPart",
@@ -2161,6 +2178,7 @@ return {
 			color = {70, 46, 28},
 			material = "SmoothPlastic",
 			attach = "Left Arm",
+			group = "Bow",
 		}, {
 			name = "BowUpper",
 			shape = "cyl",
@@ -2170,6 +2188,7 @@ return {
 			material = "Wood",
 			rot = {20, 0, 0},
 			attach = "Left Arm",
+			group = "Bow",
 		}, {
 			name = "BowLower",
 			shape = "cyl",
@@ -2179,6 +2198,7 @@ return {
 			material = "Wood",
 			rot = {-20, 0, 0},
 			attach = "Left Arm",
+			group = "Bow",
 		}, {
 			name = "BowString",
 			shape = "cyl",
@@ -2187,8 +2207,12 @@ return {
 			color = {236, 236, 236},
 			material = "SmoothPlastic",
 			attach = "Left Arm",
+			group = "Bow",
 		}},
 		rig = "R6",
+		meshes = {
+			Bow = "Bow",
+		},
 	},
 	Hero_Guardian = {
 		root = "HumanoidRootPart",
@@ -2760,6 +2784,7 @@ return {
 			color = {120, 82, 48},
 			material = "Wood",
 			attach = "Right Arm",
+			group = "Hammer",
 		}, {
 			name = "HammerHead",
 			shape = "cyl",
@@ -2769,6 +2794,7 @@ return {
 			material = "Metal",
 			rot = {90, 0, 0},
 			attach = "Right Arm",
+			group = "Hammer",
 		}, {
 			name = "HammerBand",
 			shape = "cyl",
@@ -2778,8 +2804,12 @@ return {
 			material = "Metal",
 			rot = {90, 0, 0},
 			attach = "Right Arm",
+			group = "Hammer",
 		}},
 		rig = "R6",
+		meshes = {
+			Hammer = "Hammer",
+		},
 	},
 	Hero_Assassin = {
 		root = "HumanoidRootPart",
@@ -3175,6 +3205,7 @@ return {
 			material = "SmoothPlastic",
 			rot = {90, 0, 0},
 			attach = "Left Arm",
+			group = "DaggerL",
 		}, {
 			name = "GuardL",
 			shape = "box",
@@ -3183,6 +3214,7 @@ return {
 			color = {88, 92, 104},
 			material = "Metal",
 			attach = "Left Arm",
+			group = "DaggerL",
 		}, {
 			name = "DaggerL",
 			shape = "box",
@@ -3191,6 +3223,7 @@ return {
 			color = {222, 228, 238},
 			material = "Metal",
 			attach = "Left Arm",
+			group = "DaggerL",
 		}, {
 			name = "DaggerTipL",
 			shape = "wedge",
@@ -3200,6 +3233,7 @@ return {
 			material = "Metal",
 			rot = {0, 0, 90},
 			attach = "Left Arm",
+			group = "DaggerL",
 		}, {
 			name = "BracerR",
 			shape = "cyl",
@@ -3217,6 +3251,7 @@ return {
 			material = "SmoothPlastic",
 			rot = {90, 0, 0},
 			attach = "Right Arm",
+			group = "DaggerR",
 		}, {
 			name = "GuardR",
 			shape = "box",
@@ -3225,6 +3260,7 @@ return {
 			color = {88, 92, 104},
 			material = "Metal",
 			attach = "Right Arm",
+			group = "DaggerR",
 		}, {
 			name = "DaggerR",
 			shape = "box",
@@ -3233,6 +3269,7 @@ return {
 			color = {222, 228, 238},
 			material = "Metal",
 			attach = "Right Arm",
+			group = "DaggerR",
 		}, {
 			name = "DaggerTipR",
 			shape = "wedge",
@@ -3242,6 +3279,7 @@ return {
 			material = "Metal",
 			rot = {0, 0, 90},
 			attach = "Right Arm",
+			group = "DaggerR",
 		}, {
 			name = "Hood",
 			shape = "cyl",
@@ -3292,6 +3330,10 @@ return {
 			attach = "Head",
 		}},
 		rig = "R6",
+		meshes = {
+			DaggerL = "Dagger",
+			DaggerR = "Dagger",
+		},
 	},
 	Hero_Gunslinger = {
 		root = "HumanoidRootPart",
@@ -3801,6 +3843,7 @@ return {
 			color = {120, 82, 48},
 			material = "Wood",
 			attach = "Right Arm",
+			group = "Rifle",
 		}, {
 			name = "GunBody",
 			shape = "box",
@@ -3809,6 +3852,7 @@ return {
 			color = {74, 76, 86},
 			material = "Metal",
 			attach = "Right Arm",
+			group = "Rifle",
 		}, {
 			name = "GunBarrel",
 			shape = "cyl",
@@ -3818,6 +3862,7 @@ return {
 			material = "Metal",
 			rot = {90, 0, 0},
 			attach = "Right Arm",
+			group = "Rifle",
 		}, {
 			name = "GunTube",
 			shape = "cyl",
@@ -3827,6 +3872,7 @@ return {
 			material = "Metal",
 			rot = {90, 0, 0},
 			attach = "Right Arm",
+			group = "Rifle",
 		}, {
 			name = "GunMuzzle",
 			shape = "cyl",
@@ -3836,6 +3882,7 @@ return {
 			material = "Metal",
 			rot = {90, 0, 0},
 			attach = "Right Arm",
+			group = "Rifle",
 		}, {
 			name = "GunScope",
 			shape = "cyl",
@@ -3845,6 +3892,7 @@ return {
 			material = "Metal",
 			rot = {90, 0, 0},
 			attach = "Right Arm",
+			group = "Rifle",
 		}, {
 			name = "GunLever",
 			shape = "box",
@@ -3853,8 +3901,12 @@ return {
 			color = {40, 42, 48},
 			material = "Metal",
 			attach = "Right Arm",
+			group = "Rifle",
 		}},
 		rig = "R6",
+		meshes = {
+			Rifle = "Rifle",
+		},
 	},
 	Minion_melee = {
 		root = "Body",
@@ -4295,6 +4347,7 @@ return {
 			color = {92, 92, 102},
 			material = "Cobblestone",
 			collide = true,
+			group = "Stone",
 		}, {
 			name = "Step",
 			shape = "cyl",
@@ -4303,6 +4356,7 @@ return {
 			color = {128, 128, 138},
 			material = "Cobblestone",
 			collide = true,
+			group = "Stone",
 		}, {
 			name = "Shaft",
 			shape = "cyl",
@@ -4311,6 +4365,7 @@ return {
 			color = {128, 128, 138},
 			material = "Slate",
 			collide = true,
+			group = "Stone",
 		}, {
 			name = "BandLow",
 			shape = "cyl",
@@ -4318,6 +4373,7 @@ return {
 			pos = {0, 3.9, 0},
 			color = {158, 158, 166},
 			material = "Slate",
+			group = "Stone",
 		}, {
 			name = "BandHigh",
 			shape = "cyl",
@@ -4325,6 +4381,7 @@ return {
 			pos = {0, 10.4, 0},
 			color = {158, 158, 166},
 			material = "Slate",
+			group = "Stone",
 		}, {
 			name = "Banner0",
 			shape = "box",
@@ -4396,6 +4453,7 @@ return {
 			pos = {0, 12.8, 0},
 			color = {92, 92, 102},
 			material = "Slate",
+			group = "Stone",
 		}, {
 			name = "Platform",
 			shape = "cyl",
@@ -4403,6 +4461,7 @@ return {
 			pos = {0, 13.6, 0},
 			color = {128, 128, 138},
 			material = "Slate",
+			group = "Stone",
 		}, {
 			name = "Merlon0",
 			shape = "cyl",
@@ -4410,6 +4469,7 @@ return {
 			pos = {1.339, 14.65, 3.234},
 			color = {158, 158, 166},
 			material = "Slate",
+			group = "Stone",
 		}, {
 			name = "MerlonCap0",
 			shape = "ball",
@@ -4417,6 +4477,7 @@ return {
 			pos = {1.339, 15.3, 3.234},
 			color = {158, 158, 166},
 			material = "Slate",
+			group = "Stone",
 		}, {
 			name = "Merlon1",
 			shape = "cyl",
@@ -4424,6 +4485,7 @@ return {
 			pos = {3.234, 14.65, 1.339},
 			color = {158, 158, 166},
 			material = "Slate",
+			group = "Stone",
 		}, {
 			name = "MerlonCap1",
 			shape = "ball",
@@ -4431,6 +4493,7 @@ return {
 			pos = {3.234, 15.3, 1.339},
 			color = {158, 158, 166},
 			material = "Slate",
+			group = "Stone",
 		}, {
 			name = "Merlon2",
 			shape = "cyl",
@@ -4438,6 +4501,7 @@ return {
 			pos = {3.234, 14.65, -1.339},
 			color = {158, 158, 166},
 			material = "Slate",
+			group = "Stone",
 		}, {
 			name = "MerlonCap2",
 			shape = "ball",
@@ -4445,6 +4509,7 @@ return {
 			pos = {3.234, 15.3, -1.339},
 			color = {158, 158, 166},
 			material = "Slate",
+			group = "Stone",
 		}, {
 			name = "Merlon3",
 			shape = "cyl",
@@ -4452,6 +4517,7 @@ return {
 			pos = {1.339, 14.65, -3.234},
 			color = {158, 158, 166},
 			material = "Slate",
+			group = "Stone",
 		}, {
 			name = "MerlonCap3",
 			shape = "ball",
@@ -4459,6 +4525,7 @@ return {
 			pos = {1.339, 15.3, -3.234},
 			color = {158, 158, 166},
 			material = "Slate",
+			group = "Stone",
 		}, {
 			name = "Merlon4",
 			shape = "cyl",
@@ -4466,6 +4533,7 @@ return {
 			pos = {-1.339, 14.65, -3.234},
 			color = {158, 158, 166},
 			material = "Slate",
+			group = "Stone",
 		}, {
 			name = "MerlonCap4",
 			shape = "ball",
@@ -4473,6 +4541,7 @@ return {
 			pos = {-1.339, 15.3, -3.234},
 			color = {158, 158, 166},
 			material = "Slate",
+			group = "Stone",
 		}, {
 			name = "Merlon5",
 			shape = "cyl",
@@ -4480,6 +4549,7 @@ return {
 			pos = {-3.234, 14.65, -1.339},
 			color = {158, 158, 166},
 			material = "Slate",
+			group = "Stone",
 		}, {
 			name = "MerlonCap5",
 			shape = "ball",
@@ -4487,6 +4557,7 @@ return {
 			pos = {-3.234, 15.3, -1.339},
 			color = {158, 158, 166},
 			material = "Slate",
+			group = "Stone",
 		}, {
 			name = "Merlon6",
 			shape = "cyl",
@@ -4494,6 +4565,7 @@ return {
 			pos = {-3.234, 14.65, 1.339},
 			color = {158, 158, 166},
 			material = "Slate",
+			group = "Stone",
 		}, {
 			name = "MerlonCap6",
 			shape = "ball",
@@ -4501,6 +4573,7 @@ return {
 			pos = {-3.234, 15.3, 1.339},
 			color = {158, 158, 166},
 			material = "Slate",
+			group = "Stone",
 		}, {
 			name = "Merlon7",
 			shape = "cyl",
@@ -4508,6 +4581,7 @@ return {
 			pos = {-1.339, 14.65, 3.234},
 			color = {158, 158, 166},
 			material = "Slate",
+			group = "Stone",
 		}, {
 			name = "MerlonCap7",
 			shape = "ball",
@@ -4515,6 +4589,7 @@ return {
 			pos = {-1.339, 15.3, 3.234},
 			color = {158, 158, 166},
 			material = "Slate",
+			group = "Stone",
 		}, {
 			name = "Pedestal",
 			shape = "cyl",
@@ -4564,6 +4639,9 @@ return {
 			alpha = 0.45,
 		}},
 		fire = "Crystal",
+		meshes = {
+			Stone = "TowerStone",
+		},
 	},
 	Nexus = {
 		root = "Base",
@@ -4577,6 +4655,7 @@ return {
 			color = {170, 170, 182},
 			material = "Marble",
 			collide = true,
+			group = "Marble",
 		}, {
 			name = "Step",
 			shape = "cyl",
@@ -4585,6 +4664,7 @@ return {
 			color = {214, 214, 222},
 			material = "Marble",
 			collide = true,
+			group = "Marble",
 		}, {
 			name = "Dais",
 			shape = "cyl",
@@ -4593,6 +4673,7 @@ return {
 			color = {170, 170, 182},
 			material = "Marble",
 			collide = true,
+			group = "Marble",
 		}, {
 			name = "Inlay",
 			shape = "cyl",
@@ -4608,6 +4689,7 @@ return {
 			color = {214, 214, 222},
 			material = "Marble",
 			collide = true,
+			group = "Marble",
 		}, {
 			name = "PillarCap0",
 			shape = "cyl",
@@ -4615,6 +4697,7 @@ return {
 			pos = {4.879, 7.7, 4.879},
 			color = {232, 188, 74},
 			material = "Metal",
+			group = "Marble",
 		}, {
 			name = "PillarGem0",
 			shape = "ball",
@@ -4630,6 +4713,7 @@ return {
 			color = {214, 214, 222},
 			material = "Marble",
 			collide = true,
+			group = "Marble",
 		}, {
 			name = "PillarCap1",
 			shape = "cyl",
@@ -4637,6 +4721,7 @@ return {
 			pos = {4.879, 7.7, -4.879},
 			color = {232, 188, 74},
 			material = "Metal",
+			group = "Marble",
 		}, {
 			name = "PillarGem1",
 			shape = "ball",
@@ -4652,6 +4737,7 @@ return {
 			color = {214, 214, 222},
 			material = "Marble",
 			collide = true,
+			group = "Marble",
 		}, {
 			name = "PillarCap2",
 			shape = "cyl",
@@ -4659,6 +4745,7 @@ return {
 			pos = {-4.879, 7.7, -4.879},
 			color = {232, 188, 74},
 			material = "Metal",
+			group = "Marble",
 		}, {
 			name = "PillarGem2",
 			shape = "ball",
@@ -4674,6 +4761,7 @@ return {
 			color = {214, 214, 222},
 			material = "Marble",
 			collide = true,
+			group = "Marble",
 		}, {
 			name = "PillarCap3",
 			shape = "cyl",
@@ -4681,6 +4769,7 @@ return {
 			pos = {-4.879, 7.7, 4.879},
 			color = {232, 188, 74},
 			material = "Metal",
+			group = "Marble",
 		}, {
 			name = "PillarGem3",
 			shape = "ball",
@@ -4695,6 +4784,7 @@ return {
 			pos = {0, 4.5, 0},
 			color = {232, 188, 74},
 			material = "Metal",
+			group = "Marble",
 		}, {
 			name = "PedestalTop",
 			shape = "ball",
@@ -4702,6 +4792,7 @@ return {
 			pos = {0, 5.3, 0},
 			color = {232, 188, 74},
 			material = "Metal",
+			group = "Marble",
 		}, {
 			name = "Core",
 			shape = "box",
@@ -4745,6 +4836,9 @@ return {
 			rot = {-18, 0, -22},
 			alpha = 0.55,
 		}},
+		meshes = {
+			Marble = "NexusMarble",
+		},
 	},
 	Tree = {
 		root = "Trunk",
@@ -4758,6 +4852,7 @@ return {
 			color = {104, 70, 42},
 			material = "Wood",
 			collide = true,
+			group = "Tree",
 		}, {
 			name = "Root1",
 			shape = "cyl",
@@ -4766,6 +4861,7 @@ return {
 			color = {96, 64, 38},
 			material = "Wood",
 			rot = {90, 0, 0},
+			group = "Tree",
 		}, {
 			name = "Root2",
 			shape = "cyl",
@@ -4774,6 +4870,7 @@ return {
 			color = {96, 64, 38},
 			material = "Wood",
 			rot = {0, 0, 90},
+			group = "Tree",
 		}, {
 			name = "Branch",
 			shape = "cyl",
@@ -4782,6 +4879,7 @@ return {
 			color = {104, 70, 42},
 			material = "Wood",
 			rot = {0, 0, -35},
+			group = "Tree",
 		}, {
 			name = "Leaves0",
 			shape = "ball",
@@ -4789,6 +4887,7 @@ return {
 			pos = {0, 6.4, 0},
 			color = {46, 112, 50},
 			material = "Grass",
+			group = "Tree",
 		}, {
 			name = "Leaves1",
 			shape = "ball",
@@ -4796,6 +4895,7 @@ return {
 			pos = {1.9, 6, 1},
 			color = {52, 124, 54},
 			material = "Grass",
+			group = "Tree",
 		}, {
 			name = "Leaves2",
 			shape = "ball",
@@ -4803,6 +4903,7 @@ return {
 			pos = {-1.6, 7.2, -0.9},
 			color = {40, 100, 46},
 			material = "Grass",
+			group = "Tree",
 		}, {
 			name = "Leaves3",
 			shape = "ball",
@@ -4810,6 +4911,7 @@ return {
 			pos = {-1.2, 5.8, 1.6},
 			color = {48, 116, 52},
 			material = "Grass",
+			group = "Tree",
 		}, {
 			name = "Leaves4",
 			shape = "ball",
@@ -4817,6 +4919,7 @@ return {
 			pos = {1.4, 7.6, -1.2},
 			color = {44, 108, 48},
 			material = "Grass",
+			group = "Tree",
 		}, {
 			name = "Leaves5",
 			shape = "ball",
@@ -4824,7 +4927,11 @@ return {
 			pos = {0.2, 9, 0.3},
 			color = {58, 132, 58},
 			material = "Grass",
+			group = "Tree",
 		}},
+		meshes = {
+			Tree = "Tree",
+		},
 	},
 }
 ]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX3"><Properties><string name="Name">ModelBuilder</string><ProtectedString name="Source"><![CDATA[--[[
@@ -4837,10 +4944,15 @@ return {
 	              (parts without it follow the nearest limb)
 	  BodySkin  = true                                 part of a bot hero's visible body; skipped
 	              when the hero's gear is put on a player (who keeps their own avatar)
+	Smooth meshes: a model named "Mesh_<name>" (e.g. "Mesh_TowerStone", "Mesh_Sword") in
+	ReplicatedStorage.Models (or ServerStorage.Models) replaces the group of parts that the spec's
+	"meshes" maps to it. Import the .glb files from art/meshes with Studio's 3D Importer.
 	Model attributes:
 	  MobaModel = spec name, e.g. "Hero_Knight". Marks a model made with the kit; its pivot
 	              (WorldPivot) is the ground point under the model's center.
 ]]
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
 local Config = require(script.Parent.Config)
 local Specs = require(script.Parent.ModelSpecs)
 
@@ -4926,6 +5038,134 @@ function ModelBuilder.makePart(p, team, cframe, scale)
 	return part
 end
 
+---------------------------------------------------------------------------
+-- Smooth mesh replacements
+---------------------------------------------------------------------------
+-- Finds an imported mesh model ("Mesh_<name>"), or nil.
+function ModelBuilder.findMesh(meshName)
+	local name = "Mesh_" .. meshName
+	local containers = { ReplicatedStorage }
+	local ok, serverStorage = pcall(function()
+		return game:GetService("ServerStorage")
+	end)
+	if ok and serverStorage then
+		table.insert(containers, serverStorage)
+	end
+	for _, container in ipairs(containers) do
+		local folder = container:FindFirstChild("Models")
+		local found = folder and folder:FindFirstChild(name)
+		if found and (found:IsA("Model") or found:IsA("BasePart")) then
+			return found
+		end
+	end
+	return nil
+end
+
+-- Axis-aligned bounds of parts, measured in `frame`'s local space.
+local function bounds(parts, frame)
+	local lo = Vector3.new(math.huge, math.huge, math.huge)
+	local hi = -lo
+	for _, part in ipairs(parts) do
+		local cf = frame:ToObjectSpace(part.CFrame)
+		local h = part.Size / 2
+		for _, sx in ipairs({ -1, 1 }) do
+			for _, sy in ipairs({ -1, 1 }) do
+				for _, sz in ipairs({ -1, 1 }) do
+					local p = cf * Vector3.new(sx * h.X, sy * h.Y, sz * h.Z)
+					lo, hi = lo:Min(p), hi:Max(p)
+				end
+			end
+		end
+	end
+	return lo, hi
+end
+
+-- Swaps each mesh group's parts for its imported smooth mesh, fitted to the same spot and size.
+-- Root and collision parts of a group stay (invisible) so gameplay and collisions don't change.
+function ModelBuilder.applyMeshes(model, parts, spec, cframe)
+	if not spec.meshes then
+		return parts
+	end
+	for group, meshName in pairs(spec.meshes) do
+		local template = ModelBuilder.findMesh(meshName)
+		local inGroup = {}
+		for _, p in ipairs(spec.parts) do
+			if p.group == group then
+				inGroup[p.name] = p
+			end
+		end
+		local members = {}
+		for _, part in ipairs(parts) do
+			if inGroup[part.Name] then
+				table.insert(members, part)
+			end
+		end
+		if template and #members > 0 then
+			local lo, hi = bounds(members, cframe)
+			local size, center = hi - lo, (lo + hi) / 2
+
+			local copy = template:Clone()
+			local meshParts = {}
+			if copy:IsA("BasePart") then
+				meshParts = { copy }
+			else
+				for _, d in ipairs(copy:GetDescendants()) do
+					if d:IsA("BasePart") then
+						table.insert(meshParts, d)
+					elseif d:IsA("LuaSourceContainer") then
+						d:Destroy()
+					end
+				end
+			end
+			if #meshParts > 0 then
+				-- Uniform scale so the mesh matches the group along its longest side.
+				local mlo, mhi = bounds(meshParts, CFrame.new())
+				local msize, mcenter = mhi - mlo, (mlo + mhi) / 2
+				local axis = (size.X >= size.Y and size.X >= size.Z) and "X" or (size.Y >= size.Z and "Y" or "Z")
+				local factor = msize[axis] > 1e-4 and size[axis] / msize[axis] or 1
+				local attach = members[1]:GetAttribute("Attach")
+				-- If an import comes in facing backwards, tick a FlipZ attribute on the Mesh_ model.
+				local flip = template:GetAttribute("FlipZ") and CFrame.Angles(0, math.pi, 0) or CFrame.new()
+				for i, mp in ipairs(meshParts) do
+					local rel = flip * ((mp.Position - mcenter) * factor)
+					local rot = flip * (mp.CFrame - mp.Position)
+					mp.Size *= factor
+					mp.CFrame = cframe * CFrame.new(center + rel) * rot
+					mp.Anchored = true
+					mp.CanCollide = false
+					mp.CanTouch = false
+					if string.sub(mp.Name, 1, 4) == "Team" then
+						mp:SetAttribute("TeamColor", "team")
+					end
+					if string.sub(mp.Name, 1, 4) == "Neon" then
+						mp.Material = Enum.Material.Neon
+					end
+					if attach then
+						mp:SetAttribute("Attach", attach)
+					end
+					mp.Name = ("Mesh%s%d"):format(group, i)
+					mp.Parent = model
+					table.insert(parts, mp)
+				end
+				-- Retire the old pieces.
+				for _, part in ipairs(members) do
+					local p = inGroup[part.Name]
+					if part.Name == spec.root or p.collide then
+						part.Transparency = 1
+					else
+						table.remove(parts, table.find(parts, part))
+						part:Destroy()
+					end
+				end
+			end
+			if copy.Parent == nil then
+				copy:Destroy()
+			end
+		end
+	end
+	return parts
+end
+
 -- Builds a spec as plain anchored parts (no joints). Returns model, parts, root, fire.
 -- `cframe` is the ground point the model stands on.
 function ModelBuilder.buildParts(name, team, cframe, scale)
@@ -4947,6 +5187,7 @@ function ModelBuilder.buildParts(name, team, cframe, scale)
 			fire = part
 		end
 	end
+	ModelBuilder.applyMeshes(model, parts, spec, cframe)
 	model.PrimaryPart = root
 	model.WorldPivot = cframe
 	model:SetAttribute("MobaModel", name)
